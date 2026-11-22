@@ -5,6 +5,7 @@ go 1.27.1
 require (
 	github.com/graphql-go/graphql v0.8.1
 	github.com/squishedfox/waypoint/database v0.0.0-00010101000000-000000000000
+	github.com/squishedfox/waypoint/graph/carriers v0.0.0-00010101000000-000000000000
 )
 
 require (
@@ -17,3 +18,5 @@ require (
 )
 
 replace github.com/squishedfox/waypoint/database => ../database
+
+replace github.com/squishedfox/waypoint/graph/carriers => ./carriers

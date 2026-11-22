@@ -3,6 +3,7 @@ package graph
 import (
 	"github.com/graphql-go/graphql"
 	"github.com/squishedfox/waypoint/database"
+	"github.com/squishedfox/waypoint/graph/carriers"
 )
 
 // Schema attempts to parse the schema for all the models or panics if there is a parsing
@@ -12,11 +13,9 @@ func Schema() *graphql.Schema {
 		Query: graphql.NewObject(graphql.ObjectConfig{
 			Name: "waypoint",
 			Fields: graphql.Fields{
-				"hello": &graphql.Field{
-					Type: graphql.String,
-					Resolve: func(p graphql.ResolveParams) (any, error) {
-						return "world", nil
-					},
+				"carriers": &graphql.Field{
+					Name: "carriers",
+					Type: carriers.Carriers(),
 				},
 				"status": &graphql.Field{
 					Type: graphql.String,

@@ -9,6 +9,7 @@ WORKDIR /app
 COPY go.mod go.sum ./
 COPY database/go.mod database/go.sum ./database/
 COPY middleware/go.mod ./middleware/
+COPY graph/carriers/go.mod graph/carriers/go.sum ./graph/carriers/
 COPY graph/go.mod graph/go.sum ./graph/
 
 RUN go mod download
