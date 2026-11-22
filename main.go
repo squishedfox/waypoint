@@ -9,6 +9,7 @@ import (
 	"os"
 	"time"
 
+	"github.com/dotenv-org/godotenvvault"
 	"github.com/graphql-go/handler"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/squishedfox/waypoint/database"
@@ -76,6 +77,12 @@ func GetAddr() string {
 }
 
 func main() {
+	// load the .env file or read from environment injected values
+	err := godotenvvault.Load()
+	if err != nil {
+		log.Fatal(err)
+	}
+
 	db, err := connectDB()
 	if err != nil {
 		log.Fatal(err)

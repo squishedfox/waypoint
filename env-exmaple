@@ -1,2 +1,9 @@
 # Copy this file and name it .env
-POSTGRES_PASSWORD=change-this-for-local-development
+POSTGRES_PASSWORD=waypoint
+HOST="0.0.0.0"
+PORT="8080"
+DB_HOST="0.0.0.0"
+DB_PORT="5432"
+DB_USER="waypoint"
+DB_PASSWORD="${POSTGRES_PASSWORD}"
+DB_NAME="waypoint"
