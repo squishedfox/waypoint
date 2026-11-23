@@ -18,9 +18,15 @@ func Schema() *graphql.Schema {
 					Type: carriers.List(),
 					Resolve: func(p graphql.ResolveParams) (any, error) {
 						val := struct {
-							Count int `json:"count"`
+							Count int           `json:"count"`
+							Page  int           `json:"page"`
+							Limit int           `json:"limit"`
+							Data  []interface{} `json:"date"`
 						}{
 							0,
+							0,
+							0,
+							make([]interface{}, 0),
 						}
 						return val, nil
 					},

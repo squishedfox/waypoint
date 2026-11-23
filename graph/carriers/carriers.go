@@ -5,12 +5,39 @@ import (
 )
 
 // TODO:
-// 	- allow for creating a carrier per mode or sometimes persona
-// 		- Truck
-// 		- 3PL
-// 		- Ocean
-// 		- Air
-// 		- Rail
+//   - allow for creating a carrier per mode or sometimes persona
+//   - Truck
+//   - 3PL
+//   - Ocean
+//   - Air
+//   - Rail
+var (
+	CarrierListItemField = graphql.NewObject(graphql.ObjectConfig{
+		Name: "CarrierListItem",
+		Fields: graphql.Fields{
+			"id": &graphql.Field{
+				Name: "id",
+				Type: graphql.String,
+			},
+			"name": &graphql.Field{
+				Name: "name",
+				Type: graphql.String,
+			},
+			"dba": &graphql.Field{
+				Name: "dba",
+				Type: graphql.String,
+			},
+			"createdAt": &graphql.Field{
+				Name: "createdAt",
+				Type: graphql.String,
+			},
+			"updatedAt": &graphql.Field{
+				Name: "updateAt",
+				Type: graphql.String,
+			},
+		},
+	})
+)
 
 // List gets the list type for when a user or system is querying to fetch a list of carriers
 // Query fields
@@ -33,14 +60,7 @@ func List() *graphql.Object {
 			},
 			"data": &graphql.Field{
 				Name: "data",
-				Type: graphql.NewList(graphql.NewObject(graphql.ObjectConfig{
-					Name: "CarrierListItem",
-					Fields: graphql.Fields{
-						"id": &graphql.Field{
-							Type: graphql.String,
-						},
-					},
-				})),
+				Type: graphql.NewList(CarrierListItemField),
 			},
 		},
 	})
