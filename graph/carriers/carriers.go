@@ -1,6 +1,8 @@
 package carriers
 
-import "github.com/graphql-go/graphql"
+import (
+	"github.com/graphql-go/graphql"
+)
 
 // TODO:
 // 	- allow for creating a carrier per mode or sometimes persona
@@ -10,20 +12,36 @@ import "github.com/graphql-go/graphql"
 // 		- Air
 // 		- Rail
 
-// Object gets the root object that should be appended to the main schema Object
-// in a monolith architecture.
-func Carriers() *graphql.Object {
-	obj := graphql.NewObject(graphql.ObjectConfig{
-		Name: "list",
+// List gets the list type for when a user or system is querying to fetch a list of carriers
+// Query fields
+//   - count: int
+func List() *graphql.Object {
+	return graphql.NewObject(graphql.ObjectConfig{
+		Name: "CarrierList",
 		Fields: graphql.Fields{
-			"list": &graphql.Field{
-				Name: "hello",
-				Type: graphql.String,
-				Resolve: func(p graphql.ResolveParams) (any, error) {
-					return "world", nil
-				},
+			"count": &graphql.Field{
+				Name: "count",
+				Type: graphql.Int,
+			},
+			"page": &graphql.Field{
+				Name: "count",
+				Type: graphql.Int,
+			},
+			"limit": &graphql.Field{
+				Name: "count",
+				Type: graphql.Int,
+			},
+			"data": &graphql.Field{
+				Name: "data",
+				Type: graphql.NewList(graphql.NewObject(graphql.ObjectConfig{
+					Name: "CarrierListItem",
+					Fields: graphql.Fields{
+						"id": &graphql.Field{
+							Type: graphql.String,
+						},
+					},
+				})),
 			},
 		},
 	})
-	return obj
 }

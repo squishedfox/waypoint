@@ -14,8 +14,16 @@ func Schema() *graphql.Schema {
 			Name: "waypoint",
 			Fields: graphql.Fields{
 				"carriers": &graphql.Field{
-					Name: "carriers",
-					Type: carriers.Carriers(),
+					Name: "list",
+					Type: carriers.List(),
+					Resolve: func(p graphql.ResolveParams) (any, error) {
+						val := struct {
+							Count int `json:"count"`
+						}{
+							0,
+						}
+						return val, nil
+					},
 				},
 				"status": &graphql.Field{
 					Type: graphql.String,
