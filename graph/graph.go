@@ -23,12 +23,22 @@ func Schema() *graphql.Schema {
 							Limit int           `json:"limit"`
 							Data  []interface{} `json:"date"`
 						}{
-							0,
-							0,
-							0,
-							make([]interface{}, 0),
+							Count: 0,
+							Page:  0,
+							Limit: 0,
+							Data:  make([]interface{}, 0),
 						}
 						return val, nil
+					},
+					Args: graphql.FieldConfigArgument{
+						"limit": &graphql.ArgumentConfig{
+							Type:         graphql.Int,
+							DefaultValue: 10,
+						},
+						"page": &graphql.ArgumentConfig{
+							Type:         graphql.Int,
+							DefaultValue: 0,
+						},
 					},
 				},
 				"status": &graphql.Field{
