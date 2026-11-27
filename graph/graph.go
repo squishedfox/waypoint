@@ -4,6 +4,7 @@ import (
 	"github.com/graphql-go/graphql"
 	"github.com/squishedfox/waypoint/database"
 	"github.com/squishedfox/waypoint/graph/carriers"
+	"github.com/squishedfox/waypoint/graph/common"
 )
 
 // Schema attempts to parse the schema for all the models or panics if there is a parsing
@@ -31,14 +32,8 @@ func Schema() *graphql.Schema {
 						return val, nil
 					},
 					Args: graphql.FieldConfigArgument{
-						"limit": &graphql.ArgumentConfig{
-							Type:         graphql.Int,
-							DefaultValue: 10,
-						},
-						"page": &graphql.ArgumentConfig{
-							Type:         graphql.Int,
-							DefaultValue: 0,
-						},
+						"limit": common.LimitArgConfig,
+						"page":  common.PageArgConfig,
 					},
 				},
 				"status": &graphql.Field{
