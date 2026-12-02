@@ -51,11 +51,11 @@ func List() *graphql.Object {
 				Type: graphql.Int,
 			},
 			"page": &graphql.Field{
-				Name: "count",
+				Name: "page",
 				Type: graphql.Int,
 			},
 			"limit": &graphql.Field{
-				Name: "count",
+				Name: "limit",
 				Type: graphql.Int,
 			},
 			"data": &graphql.Field{
